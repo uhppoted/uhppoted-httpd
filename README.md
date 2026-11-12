@@ -3,6 +3,15 @@
 ![ghcr](https://github.com/uhppoted/uhppoted-httpd/workflows/ghcr/badge.svg)
 
 
+<div align="center">
+
+_The primary repository for this project is hosted on codeberg: https://codeberg.org/uhppoted/uhppoted-httpd_
+
+_The [github repository](https://github.com/uhppoted/uhppoted-httpd) will be kept up to date and maintained as a courtesy and for archival
+releases but please use _codeberg_ for reporting issues, etc._
+</div>
+
+
 # uhppoted-httpd
 
 `uhppoted-httpd` implements an HTTP server that provides a browser based user interface for managing an access control
