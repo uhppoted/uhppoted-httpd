@@ -2,9 +2,15 @@
 
 ## In Progress
 
+- [Account is marked locked after too many failed logins but can still log in](https://codeberg.org/uhppoted/uhppoted-httpd/issues/2)
+    - [ ] locked user can login with valid password
+    - [ ] locked is not cleared after valid login
+    - [ ] locked is not persisted
+    - [ ] user password change needs to be authorised in the grules file
+    - [ ] user password change error not displayed
+    - https://github.com/uhppoted/uhppoted-httpd/issues/42
 
 ## To Be Done
-
 - [ ] make light/dark theme toggle immediately
 - [ ] doors: https://developer.chrome.com/blog/a-customizable-select
 

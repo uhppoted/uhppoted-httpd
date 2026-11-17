@@ -186,7 +186,6 @@ func (p *Local) Authenticate(uid, pwd string) (token string, err error) {
 	var salt []byte
 	var password string
 	var role string
-	var locked bool
 
 	u, ok := system.GetUser(uid)
 	if !ok || u == nil || u.IsDeleted() {
@@ -194,7 +193,7 @@ func (p *Local) Authenticate(uid, pwd string) (token string, err error) {
 		return
 	}
 
-	if locked {
+	if u.Locked() {
 		err = fmt.Errorf("%v account locked", uid)
 		return
 	}
