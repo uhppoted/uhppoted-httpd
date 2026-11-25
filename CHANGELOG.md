@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Updated
+1. Fixed bug in authorization that allowed a locked user account to login if the password was correct.
+
 
 ## [0.9.1](https://codeberg.org/uhppoted/uhppoted-httpd/releases/tag/v0.9.1) - 2026-10-08
 

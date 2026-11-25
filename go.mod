@@ -3,13 +3,13 @@ module codeberg.org/uhppoted/uhppoted-httpd
 go 1.27
 
 require (
-	codeberg.org/uhppoted/uhppoted-core v0.9.2-0.20261014183359-5df0d5ae8e15
-	codeberg.org/uhppoted/uhppoted-lib v0.9.2-0.20261015152020-8cd729c59036
+	codeberg.org/uhppoted/uhppoted-core v0.9.2-0.20261026145419-e82964dc0b54
+	codeberg.org/uhppoted/uhppoted-lib v0.9.2-0.20261029143108-77a7176609c4
 	github.com/cristalhq/jwt/v3 v3.1.0
 	github.com/google/uuid v1.6.0
 	github.com/hyperjumptech/grule-rule-engine v1.15.0
 	github.com/pquerna/otp v1.4.0
-	golang.org/x/sys v0.49.0
+	golang.org/x/sys v0.50.0
 )
 
 require (

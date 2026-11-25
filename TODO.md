@@ -3,12 +3,13 @@
 ## In Progress
 
 - [Account is marked locked after too many failed logins but can still log in](https://codeberg.org/uhppoted/uhppoted-httpd/issues/2)
-    - [ ] locked user can login with valid password
-    - [ ] locked is not cleared after valid login
-    - [ ] locked is not persisted
-    - [ ] user password change needs to be authorised in the grules file
     - [ ] user password change error not displayed
-    - https://github.com/uhppoted/uhppoted-httpd/issues/42
+    - [ ] user password change needs to be authorised in the grules file
+    - [x] locked user can login with valid password
+    - [ ] locked is not persisted
+    - (?) locked is not cleared after valid login
+    - Ref. https://github.com/uhppoted/uhppoted-httpd/issues/42
+
 
 ## To Be Done
 - [ ] make light/dark theme toggle immediately

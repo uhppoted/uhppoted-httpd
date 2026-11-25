@@ -126,7 +126,15 @@ func (d *dispatcher) exec2(w http.ResponseWriter, r *http.Request, f func() (any
 		defer close(ch)
 
 		if response, err := f(); err != nil {
-			warnf("HTTPD", "%v", err)
+			// NTS: only used by set-password and set-OTP and 'not authorised' implies the grules
+			//      haven't been configured correctly
+			if errors.Is(err, auth.ErrUnauthorised) {
+				warnf("HTTPD", "%v: please check users.grules", err)
+				http.Error(w, "Not authorised", http.StatusInternalServerError)
+			} else {
+				warnf("HTTPD", "%v", err)
+			}
+
 		} else if response == nil {
 			// nothing to do
 		} else if b, err := json.Marshal(response); err != nil {
