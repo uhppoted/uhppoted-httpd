@@ -3,8 +3,8 @@
 ## In Progress
 
 - [Account is marked locked after too many failed logins but can still log in](https://codeberg.org/uhppoted/uhppoted-httpd/issues/2)
-    - [ ] user password change error not displayed
-    - [ ] user password change needs to be authorised in the grules file
+    - [x] user password change error not displayed
+    - [x] user password change needs to be authorised in the grules file
     - [x] locked user can login with valid password
     - [ ] locked is not persisted
     - (?) locked is not cleared after valid login

@@ -230,12 +230,13 @@ The `FIELD` entity is the name of the objevt field for which the operation is be
 
 #### `user`
 
-| Field       | Description                                                           |
-|-------------|-----------------------------------------------------------------------|
-| `name`      | _user_ name                                                           |
-| `uid`       | _user_ login ID                                                       |
-| `password`  | _user_ login password                                                 |
-| `role`      | _user_ role                                                           |
+| Field             | Description                                                     |
+|-------------------|-----------------------------------------------------------------|
+| `name`            | _user_ name                                                     |
+| `uid`             | _user_ login ID                                                 |
+| `password`        | _user_ login password                                           |
+| `password::self`  | _own_ login password                                            |
+| `role`            | _user_ role                                                     |
 
 #### `event`
 
@@ -303,4 +304,21 @@ rule DeleteCard "(admin)" {
          RESULT.Allow = true;
          Retract("DeleteCard");
 }
+
+rule UpdatePassword "(allowed)" {
+     when
+         OP == "update::user" && ROLE == ADMIN && FIELD == "password"
+     then
+         RESULT.Allow = true;
+         Retract("UpdatePassword");
+}
+
+rule UpdateOwnPassword "(allowed)" {
+     when
+         OP == "update::user" && ROLE == "user" && FIELD == "password::self"
+     then
+         RESULT.Allow = true;
+         Retract("UpdateOwnPassword");
+}
+
 ```

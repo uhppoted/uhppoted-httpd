@@ -22,6 +22,14 @@ rule UpdateUser "(allowed)" {
          Retract("UpdateUser");
 }
 
+rule UpdateOwnPassword "(allowed)" {
+     when
+         OP == "update::user" && ROLE == "user" && FIELD == "password::self"
+     then
+         RESULT.Allow = true;
+         Retract("UpdateOwnPassword");
+}
+
 rule DeleteUser "(allowed)" {
      when
          OP == "delete::user" && ROLE == ADMIN

@@ -177,7 +177,12 @@ func (u *User) set(a *auth.Authorizator, oid schema.OID, value string, dbc db.DB
 		}
 
 	case oid == u.OID.Append(UserPassword):
-		if err := CanUpdate(a, u, "password", value); err != nil {
+		field := "password"
+		if auth.UID(a) == u.uid {
+			field = "password::self"
+		}
+
+		if err := CanUpdate(a, u, field, value); err != nil {
 			return nil, err
 		} else if salt, hash, err := password(value); err != nil {
 			return nil, err
