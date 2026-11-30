@@ -6,7 +6,8 @@
     - [x] user password change error not displayed
     - [x] user password change needs to be authorised in the grules file
     - [x] locked user can login with valid password
-    - [ ] locked is not persisted
+    - [x] persist locked user
+    - [ ] optionally restore user locked
     - (?) locked is not cleared after valid login
     - Ref. https://github.com/uhppoted/uhppoted-httpd/issues/42
 

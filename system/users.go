@@ -192,10 +192,15 @@ func UserLogin(uid, role string, err error) {
 	auth := auth.NewAuthorizator(uid, role)
 	dbc := db.NewDBC(sys.trail)
 	shadow := sys.users.Clone()
-
-	shadow.UserLogin(auth, uid, err, dbc)
+	updated := shadow.UserLogin(auth, uid, err, dbc)
 
 	dbc.Commit(&sys, func() {
 		sys.users = shadow
 	})
+
+	if updated {
+		if err := save(TagUsers, &shadow); err != nil {
+			warnf("users", "error serializing users (%v)", err)
+		}
+	}
 }

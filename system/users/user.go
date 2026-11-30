@@ -329,7 +329,7 @@ func (u *User) setOTP(a *auth.Authorizator, key string, dbc db.DBC) ([]schema.Ob
 	return u.toObjects(list, a), nil
 }
 
-func (u User) serialize() ([]byte, error) {
+func (u User) MarshalJSON() ([]byte, error) {
 	record := struct {
 		OID      schema.OID      `json:"OID"`
 		Name     string          `json:"name,omitempty"`
@@ -338,6 +338,7 @@ func (u User) serialize() ([]byte, error) {
 		Salt     string          `json:"salt"`
 		Password string          `json:"password"`
 		OTP      string          `json:"otp,omitempty"`
+		Locked   bool            `json:"locked,omitempty"`
 		Created  types.Timestamp `json:"created"`
 		Modified types.Timestamp `json:"modified"`
 	}{
@@ -348,6 +349,7 @@ func (u User) serialize() ([]byte, error) {
 		Salt:     hex.EncodeToString(u.salt[:]),
 		Password: u.password,
 		OTP:      u.otp,
+		Locked:   u.locked,
 		Created:  u.created.UTC(),
 		Modified: u.modified.UTC(),
 	}
@@ -355,7 +357,7 @@ func (u User) serialize() ([]byte, error) {
 	return json.Marshal(record)
 }
 
-func (u *User) deserialize(bytes []byte) error {
+func (u *User) UnmarshalJSON(bytes []byte) error {
 	created = created.Add(1 * time.Minute)
 
 	record := struct {
@@ -366,6 +368,7 @@ func (u *User) deserialize(bytes []byte) error {
 		Salt     string          `json:"salt"`
 		Password string          `json:"password"`
 		OTP      string          `json:"otp,omitempty"`
+		Locked   bool            `json:"locked,omitempty"`
 		Created  types.Timestamp `json:"created"`
 		Modified types.Timestamp `json:"modified"`
 	}{
@@ -389,6 +392,7 @@ func (u *User) deserialize(bytes []byte) error {
 	u.salt = salt
 	u.password = record.Password
 	u.otp = record.OTP
+	u.locked = record.Locked
 	u.created = record.Created
 	u.modified = record.Modified
 

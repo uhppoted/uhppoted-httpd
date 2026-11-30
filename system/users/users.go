@@ -166,7 +166,7 @@ func (uu *Users) Load(blob json.RawMessage) error {
 
 	for _, v := range rs {
 		var u User
-		if err := u.deserialize(v); err == nil {
+		if err := json.Unmarshal(v, &u); err == nil {
 			if _, ok := uu.users[u.OID]; ok {
 				return fmt.Errorf("user '%v': duplicate OID (%v)", u.name, u.OID)
 			}
@@ -193,7 +193,7 @@ func (uu Users) Save() (json.RawMessage, error) {
 	serializable := []json.RawMessage{}
 	for _, u := range uu.users {
 		if u.IsValid() && !u.IsDeleted() {
-			if record, err := u.serialize(); err == nil && record != nil {
+			if record, err := json.Marshal(u); err == nil && record != nil {
 				serializable = append(serializable, record)
 			}
 		}
@@ -274,15 +274,24 @@ func (uu *Users) RevokeOTP(a *auth.Authorizator, uid string, dbc db.DBC) ([]sche
 	return []schema.Object{}, nil
 }
 
-func (uu *Users) UserLogin(a *auth.Authorizator, uid string, err error, dbc db.DBC) {
+func (uu *Users) UserLogin(a *auth.Authorizator, uid string, err error, dbc db.DBC) bool {
+	updated := false
+
 	if uu != nil {
 		for k, u := range uu.users {
 			if u.uid == uid {
+				locked := u.locked
 				u.login(err, dbc)
 				uu.users[k] = u
+
+				if u.locked != locked {
+					updated = true
+				}
 			}
 		}
 	}
+
+	return updated
 }
 
 func (uu Users) User(uid string) (auth.IUser, bool) {
@@ -333,7 +342,7 @@ func (uu Users) Print() {
 	serializable := []json.RawMessage{}
 	for _, u := range uu.users {
 		if u.IsValid() && !u.IsDeleted() {
-			if record, err := u.serialize(); err == nil && record != nil {
+			if record, err := json.Marshal(u); err == nil && record != nil {
 				serializable = append(serializable, record)
 			}
 		}
