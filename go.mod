@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	codeberg.org/uhppoted/uhppoted-core v0.9.2-0.20261026145419-e82964dc0b54
-	codeberg.org/uhppoted/uhppoted-lib v0.9.2-0.20261029143108-77a7176609c4
+	codeberg.org/uhppoted/uhppoted-lib v0.9.2-0.20261201192853-1d75312d352e
 	github.com/cristalhq/jwt/v3 v3.1.0
 	github.com/google/uuid v1.6.0
 	github.com/hyperjumptech/grule-rule-engine v1.15.0

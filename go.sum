@@ -1,7 +1,7 @@
 codeberg.org/uhppoted/uhppoted-core v0.9.2-0.20261026145419-e82964dc0b54 h1:9wHw+NptmfHl/tPrgjCjk0U1J1ICme234lVG1pW4NZg=
 codeberg.org/uhppoted/uhppoted-core v0.9.2-0.20261026145419-e82964dc0b54/go.mod h1:EVFvPdCbbCe6svMwMNBYO8SuA/MxGfWo4blhZIJICZc=
-codeberg.org/uhppoted/uhppoted-lib v0.9.2-0.20261029143108-77a7176609c4 h1:q+zdALG4eU4e7SujPfs+YEwO33SPbNm2azqXvi/DOaI=
-codeberg.org/uhppoted/uhppoted-lib v0.9.2-0.20261029143108-77a7176609c4/go.mod h1:/IU/rL3NwdrPKDrfRQF9bvEgsW4ejAJCOA6ehbd+CM0=
+codeberg.org/uhppoted/uhppoted-lib v0.9.2-0.20261201192853-1d75312d352e h1:UoSqYXYK1zRhNh7JuP/qUDhcnRzGSdYapNzXsG21NOs=
+codeberg.org/uhppoted/uhppoted-lib v0.9.2-0.20261201192853-1d75312d352e/go.mod h1:xHpi5RF3uQZQMi416hHPXsErV8Qmr5g8shI5uNi/lO4=
 dario.cat/mergo v1.0.0 h1:AGCNq9Evsj31mOgNPcLyXc+4PNABt905YmuqPYYpBWk=
 dario.cat/mergo v1.0.0/go.mod h1:uNxQE+84aUszobStD9th8a29P2fMDhsBdgRYvZOxGmk=
 github.com/Microsoft/go-winio v0.5.2/go.mod h1:WpS1mjBmmwHBEWmogvA2mj8546UReBk4v8QkMxJ6pZY=

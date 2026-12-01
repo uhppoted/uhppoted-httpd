@@ -14,14 +14,14 @@ import (
 func SetDefaultCardStartDate(v string) {
 	if date, err := lib.ParseDate(v); err == nil && !date.IsZero() {
 		sys.acl.defaultStartDate = date
-		infof("cards", "default card start date %v", date)
+		infof("cards", "** default card start date %v", date)
 	}
 }
 
 func SetDefaultCardEndDate(v string) {
 	if date, err := lib.ParseDate(v); err == nil && !date.IsZero() {
 		sys.acl.defaultEndDate = date
-		infof("cards", "default card end date   %v", date)
+		infof("cards", "** default card end date   %v", date)
 	}
 }
 

@@ -19,6 +19,11 @@ type Users struct {
 }
 
 var guard sync.RWMutex
+var restoreLocked bool = true
+
+func SetRestoreLocked(enabled bool) {
+	restoreLocked = enabled
+}
 
 func NewUsers() Users {
 	return Users{
@@ -169,6 +174,10 @@ func (uu *Users) Load(blob json.RawMessage) error {
 		if err := json.Unmarshal(v, &u); err == nil {
 			if _, ok := uu.users[u.OID]; ok {
 				return fmt.Errorf("user '%v': duplicate OID (%v)", u.name, u.OID)
+			}
+
+			if !restoreLocked {
+				u.locked = false
 			}
 
 			uu.users[u.OID] = &u

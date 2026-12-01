@@ -142,6 +142,11 @@ type serializable interface {
 func Init(cfg config.Config, conf string, mode types.RunMode, debug bool) error {
 	catalog.Init(memdb.NewCatalog())
 
+	users.SetRestoreLocked(cfg.HTTPD.Users.RestoreLocked)
+	if !cfg.HTTPD.Users.RestoreLocked {
+		warnf("users", "** clearing user 'locked' statuses")
+	}
+
 	sys.mode = mode
 	sys.withPIN = cfg.HTTPD.PIN.Enabled
 	sys.withFirstCard = cfg.HTTPD.FirstCard.Enabled
