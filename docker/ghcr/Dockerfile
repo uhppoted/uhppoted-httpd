@@ -19,4 +19,4 @@ ADD html    /usr/local/etc/uhppoted/httpd/html
 WORKDIR /opt/uhppoted 
 COPY uhppoted-httpd .
 
-ENTRYPOINT /opt/uhppoted/uhppoted-httpd --debug --config /usr/local/etc/uhppoted/uhppoted.conf --console
+ENTRYPOINT ["/opt/uhppoted/uhppoted-httpd", "--debug", "--config", "/usr/local/etc/uhppoted/uhppoted.conf", "--console"]

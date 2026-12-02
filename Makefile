@@ -171,7 +171,7 @@ undaemonize: build
 config: build
 	$(CMD) config
 
-docker: docker-dev dockerhub docker-ghcr docker-compose
+docker: docker-dev docker-dockerhub docker-ghcr docker-compose
 	cd docker && find . -name .DS_Store -delete && rm -f compose.zip && zip --recurse-paths compose.zip compose
 	
 docker-dev: build

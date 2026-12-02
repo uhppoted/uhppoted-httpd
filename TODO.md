@@ -8,6 +8,8 @@
     - [x] locked user can login with valid password
     - [x] persist locked user
     - [x] optionally restore user locked
+    - [x] README
+    - [x] update docker images
     - Ref. https://github.com/uhppoted/uhppoted-httpd/issues/42
 
 

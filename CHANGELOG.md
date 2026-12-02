@@ -6,7 +6,7 @@
 1. Fixed bug in authorization that allowed a locked user account to login if the password was correct.
 2. Displayed 'not authorised' error on changing password/OTP.
 3. Set grules auth FIELD to `password:self` for _'_own password_.
-4. Saved and restored user _locked_ status.
+4. Saved and (optionally) restored user _locked_ status.
 
 
 ## [0.9.1](https://codeberg.org/uhppoted/uhppoted-httpd/releases/tag/v0.9.1) - 2026-10-08

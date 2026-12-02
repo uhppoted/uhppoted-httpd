@@ -63,7 +63,7 @@
   --content-table-item-error-colour: #dc322f;
   --content-table-item-incomplete-colour: rgb(234.6133333333, 116, 66.8866666667);
   --content-table-item-conflict-colour: rgba(203, 75, 22, 0.25);
-  --content-table-flag: url("/images/default/corner.svg");
+  --content-table-flag: url('/images/default/corner.svg');
   --content-table-flag-modified: invert(61%) sepia(14%) saturate(250%) hue-rotate(138deg) brightness(92%) contrast(92%);
   --content-table-flag-conflict: invert(56%) sepia(94%) saturate(7076%) hue-rotate(349deg) brightness(95%) contrast(82%);
   --content-table-flag-pending: invert(38%) sepia(78%) saturate(999%) hue-rotate(174deg) brightness(102%) contrast(78%);
@@ -616,7 +616,7 @@ html.doors tr.door td input.deviceID {
   pointer-events: none;
 }
 html.doors tr.door td input.doorID {
-  width: 16px;
+  min-width: 20px;
   pointer-events: none;
 }
 html.doors tr.door td input.mode {
@@ -665,6 +665,88 @@ html.doors td label.keypad input[type=checkbox]:checked ~ img.no {
 }
 html.doors tr.door td input.passcodes {
   width: 224px;
+  background: rgba(192, 192, 192, 0.1254901961);
+}
+html.doors tr.door td.firstcard button {
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+}
+html.doors tr.door td.firstcard button img {
+  height: 24px;
+}
+html.doors tr.door td.firstcard div[popover] {
+  top: calc(anchor(bottom) + 8px);
+  left: calc(anchor(left) - 192px);
+  border: none;
+  outline: none;
+}
+html.doors tr.door td.firstcard div[popover] > div {
+  background: #fefefe;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 8px;
+  padding-right: 8px;
+  border: none;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto 16px 20px 16px;
+  row-gap: 2px;
+  column-gap: 4px;
+  align-items: center;
+}
+html.doors tr.door td.firstcard div[popover] > div label {
+  font-size: 0.8em;
+  font-family: sans-serif;
+  font-style: italic;
+  white-space: nowrap;
+}
+html.doors tr.door td.firstcard div[popover] > div input {
+  border: none;
+  outline: none;
+}
+html.doors tr.door td.firstcard div[popover] > div input[type=time] {
+  width: 72px;
+  font-size: 1em;
+  border: none;
+  outline: none;
+}
+html.doors tr.door td.firstcard div[popover] > div select.firstcard-active {
+  margin-top: -2px;
+  margin-left: 4px;
+  font-weight: semibold;
+  font-variant-caps: all-small-caps;
+}
+html.doors tr.door td.firstcard div[popover] > div select.firstcard-inactive {
+  margin-top: -2px;
+  margin-left: 4px;
+  font-weight: semibold;
+  font-variant-caps: all-small-caps;
+}
+html.doors tr.door td.firstcard div[popover] > div div.weekdays {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  column-gap: 6px;
+  padding-top: 6px;
+  padding-left: 4px;
+}
+html.doors tr.door td.firstcard div[popover] > div div.weekdays label {
+  color: #ccc;
+  font-size: 0.75em;
+  font-style: italic;
+  font-weight: normal;
+  cursor: pointer;
+}
+html.doors tr.door td.firstcard div[popover] > div div.weekdays input {
+  display: none;
+}
+html.doors tr.door td.firstcard div[popover] > div div.weekdays input[type=checkbox]:checked + label {
+  color: #000;
+  font-style: normal;
+  font-weight: bold;
 }
 html.doors input.apple {
   font-size: 13.333px;
@@ -839,30 +921,30 @@ html.groups th.door {
 html.groups tr.group td input.name {
   width: 90px;
 }
-html.groups td label.door {
+html.groups td label.privilege {
   cursor: pointer;
 }
-html.groups td label.door input[type=checkbox] {
+html.groups td label.privilege input[type=checkbox] {
   display: none;
 }
-html.groups td label.door img {
+html.groups td label.privilege img {
   width: 14px;
   height: 14px;
   padding: 2px;
   margin: auto;
 }
-html.groups td label.door img.yes {
+html.groups td label.privilege img.yes {
   display: none;
   filter: invert(42%) sepia(93%) saturate(703%) hue-rotate(35deg) brightness(101%) contrast(101%);
 }
-html.groups td label.door img.no {
+html.groups td label.privilege img.no {
   display: block;
   filter: invert(100%) sepia(30%) saturate(7%) hue-rotate(292deg) brightness(81%) contrast(103%);
 }
-html.groups td label.door input[type=checkbox]:checked ~ img.yes {
+html.groups td label.privilege input[type=checkbox]:checked ~ img.yes {
   display: block;
 }
-html.groups td label.door input[type=checkbox]:checked ~ img.no {
+html.groups td label.privilege input[type=checkbox]:checked ~ img.no {
   display: none;
 }
 html.groups input.apple {
@@ -1778,7 +1860,7 @@ html.setup #message.visible {
   flex-direction: column;
   align-items: flex-end;
   justify-content: top;
-  z-index: 3;
+  z-index: 4;
 }
 
 #user .menu {

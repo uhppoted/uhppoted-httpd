@@ -42,6 +42,9 @@
                   <th class="delay colheader">Delay</th>
                   <th class="keypad colheader">Keypad</th>
                   <th class="passcodes colheader">Passcodes</th>
+                  {{if .context.WithFirstCard}}
+                  <th class="firstcard colheader">First&nbsp;Card</th>
+                  {{end}}
                   <th class="padding colheader"></th>
                 </tr>
               </thead>
@@ -170,6 +173,52 @@
                          data-value="" 
                          {{if .readonly}}readonly{{end}} />
                 </td>
+                {{if .context.WithFirstCard}}
+                <td class="firstcard">
+                  <button>
+                    <img src="/images/{{$.context.Theme}}/card.svg" draggable="false" />
+                  </button>
+                  <div popover>
+                    <div>
+                      <label>Start time</label>
+                      <input class="field firstcard-starttime" type="time" title="start time" onchange="onEdited('door', event)" />
+                      <label>End time</label>
+                      <input class="field firstcard-endtime" type="time" title="end time" onchange="onEdited('door', event)" />
+                      <label>Active mode</label>
+                      <select class="field firstcard-active" title="active door control mode" onchange="onEdited('door', event)">
+                        <option value="controlled">controlled</option>
+                        <option value="normally open">normally open</option>
+                        <option value="normally closed">normally closed</option>
+                      </select>
+                      <label>Inactive mode</label>
+                      <select class="field firstcard-inactive" type="text" title="inactive door control mode" list="inactive-modes" onchange="onEdited('door', event)">
+                        <option value="controlled">controlled</option>
+                        <option value="normally open">normally open</option>
+                        <option value="normally closed">normally closed</option>
+                        <option value="firstcard only">firstcard only</option>
+                      </select>
+
+                      <label>Weekdays</label>
+                      <div class="weekdays">
+                        <input class="field firstcard-monday" type="checkbox" value="monday" onchange="onEdited('door', event)" />
+                        <label>Mon</label>
+                        <input class="field firstcard-tuesday" type="checkbox" value="tuesday" onchange="onEdited('door', event)" />
+                        <label>Tue</label>
+                        <input class="field firstcard-wednesday" type="checkbox" value="wednesday" onchange="onEdited('door', event)" />
+                        <label>Wed</label>
+                        <input class="field firstcard-thursday" type="checkbox" value="thursday" onchange="onEdited('door', event)" />
+                        <label>Thu</label>
+                        <input class="field firstcard-friday" type="checkbox" value="friday" onchange="onEdited('door', event)" />
+                        <label>Fri</label>
+                        <input class="field firstcard-saturday" type="checkbox" value="saturday" onchange="onEdited('door', event)" />
+                        <label>Sat</label>
+                        <input class="field firstcard-sunday" type="checkbox" value="sunday" onchange="onEdited('door', event)" />
+                        <label>Sun</label>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                {{end}}
 
                 <!-- 'padding' column (CSS: tr::last-child) -->
                 <td class="padding"></td>
@@ -211,6 +260,10 @@
       } else {
         console.debug('onMenu is not defined')
       }
+    }
+
+    function onXXX(event) {
+      console.log('>>>>>>>>>>>>>>>>> onXXX',event)
     }
   </script>
 

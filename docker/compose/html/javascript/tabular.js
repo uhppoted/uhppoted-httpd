@@ -111,7 +111,11 @@ export function onEdited(tag, event) {
       break
 
     case 'door':
-      set(event.target, event.target.value, status)
+      if (event.target.type === 'checkbox') {
+        set(event.target, event.target.checked, status)
+      } else {
+        set(event.target, event.target.value, status)
+      }
 
       // Allow 'forced' controller update for an error'd door
       if (status === 'error') {
@@ -481,8 +485,11 @@ export function update(element, value, status, checked, options = {}) {
 
     // update fields not pending, modified or editing
     if (element !== document.activeElement) {
-      switch (element.getAttribute('type').toLowerCase()) {
-        case 'checkbox':
+      const tagName = element.tagName.toLowerCase()
+      const type = tagName === 'input' ? element.getAttribute('type'.toLowerCase()) : ''
+
+      switch (true) {
+        case type === 'checkbox':
           if (checked != null) {
             element.checked = checked(v)
           } else {
